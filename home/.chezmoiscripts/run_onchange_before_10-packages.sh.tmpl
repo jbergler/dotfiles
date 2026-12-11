@@ -4,8 +4,7 @@ set -euo pipefail
 # Brewfile hash: {{ include "../Brewfile" | sha256sum }}
 brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" | quote }}
 {{- else if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "fedora") -}}
-# ruby: git-wtf, git-rank-contributors
-packages=(zsh fzf lsd tmux vim-enhanced git wl-clipboard ruby)
+packages=(zsh fzf lsd tmux vim-enhanced git wl-clipboard)
 missing=()
 for package in "${packages[@]}"; do
   rpm -q "$package" &>/dev/null || missing+=("$package")

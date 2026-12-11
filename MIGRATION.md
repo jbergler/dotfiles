@@ -12,10 +12,9 @@ nothing from the old repo linked into `$HOME`) and macOS.
   in a PTY: no startup errors, PATH order, aliases, functions, fzf/starship bindings),
   git (work include, SSH signature verifies), ssh (`ssh -G`), tmux (config + TPM
   plugins installed), vim (pathogen bundles + dracula load).
-- Phase 7 scripts pending: need `sudo`/password → run `chezmoi apply` in a terminal.
+- Phase 7 scripts (packages, chsh) ran on `den`.
 - Phase 8 (macOS extras) deferred. macOS templates rendered, not run on a Mac.
-- Additions found while porting: `ruby` in the Fedora package list (`git-wtf`,
-  `git-rank-contributors`); `git-copy-branch-name` uses `wl-copy` on linux.
+- Found while porting: `git-copy-branch-name` uses `wl-copy` on linux.
 
 ## Principles
 
@@ -145,8 +144,7 @@ binary to `~/.local/bin/starship` (linux only; macOS uses the Brewfile).
 
 Keep: `e`, `headers`, `git-all`, `git-amend`, `git-copy-branch-name` (used by `gcb`),
 `git-credit`, `git-delete-local-merged`, `git-nuke`, `git-promote`,
-`git-rank-contributors`, `git-track`, `git-undo`, `git-unpushed`, `git-unpushed-stat`,
-`git-up`, `git-wtf`.
+`git-track`, `git-undo`, `git-unpushed`, `git-unpushed-stat`, `git-up`.
 
 ## Phase 7 — packages + bootstrap
 
@@ -174,6 +172,7 @@ Only `claude-statusbar` is authored; the other 23 entries are symlinks into
 |---|---|
 | `gls` aliases `l`/`ll`/`la`, `LSCOLORS`/`CLICOLOR` | not wanted |
 | rbenv init/completion, ruby aliases `sc`/`sg`/`sd`, `gemrc`, `irbrc` | not wanted |
+| `git-wtf`, `git-rank-contributors` | only Ruby users; `gs` / `git branch -vv` and `git count` cover them |
 | `tmux-spotify` plugin | not wanted |
 | linuxbrew `shellenv` | not wanted |
 | `todo`, `imgcat`, `search`, `movieme` | not wanted |
