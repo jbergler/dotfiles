@@ -4,7 +4,12 @@ set -euo pipefail
 # Brewfile hash: {{ include "../Brewfile" | sha256sum }}
 brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" | quote }}
 {{- else if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "fedora") -}}
-packages=(zsh fzf lsd tmux vim-enhanced git wl-clipboard)
+# mise is not in Fedora's repos; upstream publishes it through COPR.
+if ! rpm -q mise &>/dev/null && ! compgen -G '/etc/yum.repos.d/*jdxcode*mise*.repo' >/dev/null; then
+  sudo dnf -y copr enable jdxcode/mise
+fi
+
+packages=(zsh fzf lsd tmux vim-enhanced git wl-clipboard mise)
 missing=()
 for package in "${packages[@]}"; do
   rpm -q "$package" &>/dev/null || missing+=("$package")

@@ -1,0 +1,7 @@
+# Global mise defaults. Project `mise.toml` / `.tool-versions` files override
+# these. Add a tool with:
+#   mise use -g <tool>@<version>
+# then copy the change back into the dotfiles:
+#   chezmoi re-add ~/.config/mise/config.toml
+
+[tools]
