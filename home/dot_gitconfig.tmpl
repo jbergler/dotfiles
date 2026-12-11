@@ -1,0 +1,124 @@
+[user]
+  name = {{ .name }}
+  email = {{ .email }}
+  signingkey = {{ .chezmoi.homeDir }}/.ssh/id_ed25519.pub
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_signers
+[commit]
+  gpgsign = true
+{{- if eq .chezmoi.os "darwin" }}
+
+[credential]
+  helper = osxkeychain
+{{- end }}
+
+[includeIf "hasconfig:remote.*.url:*github.com:10gen/**"]
+  path = ~/.config/git/work.config
+[includeIf "hasconfig:remote.*.url:*github.com/10gen/**"]
+  path = ~/.config/git/work.config
+[includeIf "hasconfig:remote.*.url:*github.com:wiredtiger/**"]
+  path = ~/.config/git/work.config
+[includeIf "hasconfig:remote.*.url:*github.com/wiredtiger/**"]
+  path = ~/.config/git/work.config
+
+[alias]
+  co = checkout
+  count   = !git shortlog -sn
+  fix     = !HASH=$(git log --pretty=oneline | head -50 | fzf) && git commit --fixup $(echo ${HASH} | awk '{ print $1 }')
+  delete-squashed = "!f() { local targetBranch=${1:-master} && git checkout -q $targetBranch && git branch --merged | grep -v \"\\*\" | xargs -n 1 git branch -d && git for-each-ref refs/heads/ \"--format=%(refname:short)\" | while read branch; do mergeBase=$(git merge-base $targetBranch $branch) && [[ $(git cherry $targetBranch $(git commit-tree $(git rev-parse $branch^{tree}) -p $mergeBase -m _)) == \"-\"* ]] && git branch -D $branch; done; }; f"
+
+[color]
+  diff = auto
+  status = auto
+  branch = auto
+  ui = true
+
+[core]
+  excludesfile = ~/.gitignore
+  editor = vim
+  #pager = delta
+
+[interactive]
+    #diffFilter = delta --color-only --features=interactive
+
+[delta]
+    true-color = always
+    features = mellow-barbet
+
+[delta "mellow-barbet"]
+    # author: https://github.com/kvrohit
+    # To configure terminal colors see https://github.com/kvrohit/mellow.nvim#terminals
+    dark = true
+    syntax-theme = base16
+    line-numbers = true
+    side-by-side = false
+    file-style = brightwhite
+    file-decoration-style = none
+    file-added-label = [+]
+    file-copied-label = [==]
+    file-modified-label = [*]
+    file-removed-label = [-]
+    file-renamed-label = [->]
+    hunk-header-decoration-style = "#3e3e43" box ul
+    plus-style = brightgreen black
+    plus-emph-style = black green
+    minus-style = brightred black
+    minus-emph-style = black red
+    line-numbers-minus-style = brightred
+    line-numbers-plus-style = brightgreen
+    line-numbers-left-style = "#3e3e43"
+    line-numbers-right-style = "#3e3e43"
+    line-numbers-zero-style = "#57575f"
+    zero-style = syntax
+    whitespace-error-style = black bold
+    blame-code-style = syntax
+    blame-palette = "#161617" "#1b1b1d" "#2a2a2d" "#3e3e43"
+    merge-conflict-begin-symbol = ~
+    merge-conflict-end-symbol = ~
+    merge-conflict-ours-diff-header-style = yellow bold
+    merge-conflict-ours-diff-header-decoration-style = "#3e3e43" box
+    merge-conflict-theirs-diff-header-style = yellow bold
+    merge-conflict-theirs-diff-header-decoration-style = "#3e3e43" box
+
+[delta "interactive"]
+    keep-plus-minus-markers = false
+
+[apply]
+  whitespace = nowarn
+
+[mergetool]
+  keepBackup = false
+
+[difftool]
+  prompt = false
+
+[help]
+  autocorrect = 1
+
+[http]
+	sslVerify = true
+
+[push]
+	autoSetupRemote = true
+
+[rerere]
+	enabled = true
+
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+
+[init]
+	defaultBranch = main
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+
+# Machine-local state (e.g. `git maintenance register`) goes here, not in chezmoi.
+[include]
+	path = ~/.gitconfig.local

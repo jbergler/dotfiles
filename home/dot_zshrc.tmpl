@@ -1,0 +1,26 @@
+[[ -a /etc/profile ]] && source /etc/profile
+
+# chezmoi source repo (`cd $ZSH`); nothing below reads files from it.
+export ZSH={{ .chezmoi.workingTree | quote }}
+
+# your project folder that we can `c [tab]` to
+export PROJECTS=~/co
+
+# Machine-local environment, kept out of the dotfiles repo.
+[[ -a ~/.localrc ]] && source ~/.localrc
+
+zsh_config=~/.config/zsh
+
+source $zsh_config/path.zsh
+
+for file in $zsh_config/conf.d/*.zsh(N); do
+  source $file
+done
+
+# initialize autocomplete here, otherwise functions won't be loaded
+autoload -U compinit
+compinit
+
+source $zsh_config/completion.zsh
+
+unset file zsh_config

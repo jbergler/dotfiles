@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+zsh_path={{ if eq .chezmoi.os "darwin" }}/opt/homebrew/bin/zsh{{ else }}/usr/bin/zsh{{ end }}
+
+if [[ ! -x $zsh_path ]]; then
+  echo "chsh: $zsh_path not installed" >&2
+  exit 1
+fi
+{{ if eq .chezmoi.os "darwin" -}}
+grep -qxF "$zsh_path" /etc/shells || echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null
+current=$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')
+{{- else -}}
+current=$(getent passwd "$USER" | cut -d: -f7)
+{{- end }}
+if [[ $current != "$zsh_path" ]]; then
+  chsh -s "$zsh_path"
+fi

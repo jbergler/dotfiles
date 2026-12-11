@@ -1,0 +1,23 @@
+{{- if eq .chezmoi.os "darwin" -}}
+# Added by OrbStack: 'orb' SSH host for Linux machines
+# This only works if it's at the top of ssh_config (before any Host blocks).
+Include ~/.orbstack/ssh/config
+
+{{ end -}}
+ControlMaster auto
+ControlPath ~/.ssh/tmp/%r@%h:%p
+ControlPersist 1h
+
+AddKeysToAgent yes
+IdentityFile ~/.ssh/id_ed25519
+{{- if .work }}
+
+Host workstation
+  User ubuntu
+  HostName jonas-bergler-e4f.workstations.build.10gen.cc
+  ForwardAgent yes
+{{- end }}
+
+Host steamdeck
+  User deck
+  HostName 192.168.0.163

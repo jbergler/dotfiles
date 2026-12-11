@@ -1,0 +1,32 @@
+{{- /* Replaces the old git submodules; same target paths. */ -}}
+[".tmux/plugins/tpm"]
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tpm.git"
+    refreshPeriod = "168h"
+
+{{- $vimBundles := dict
+      "vim-pathogen" "https://github.com/tpope/vim-pathogen.git"
+      "ctrlp.vim" "https://github.com/ctrlpvim/ctrlp.vim.git"
+      "dracula" "https://github.com/dracula/vim.git"
+      "nerdtree" "https://github.com/preservim/nerdtree.git"
+      "syntastic" "https://github.com/vim-syntastic/syntastic.git"
+      "vim-fugitive" "https://github.com/tpope/vim-fugitive.git"
+      "vim-tmux-navigator" "https://github.com/christoomey/vim-tmux-navigator.git" }}
+{{- range $name, $url := $vimBundles }}
+
+[".vim/bundle/{{ $name }}"]
+    type = "git-repo"
+    url = {{ $url | quote }}
+    refreshPeriod = "168h"
+{{- end }}
+{{- if eq .chezmoi.os "linux" }}
+{{-   $arch := get (dict "amd64" "x86_64" "arm64" "aarch64") .chezmoi.arch }}
+
+{{/* macOS gets starship from the Brewfile; Fedora does not package it. */ -}}
+[".local/bin/starship"]
+    type = "archive-file"
+    url = "https://github.com/starship/starship/releases/latest/download/starship-{{ $arch }}-unknown-linux-musl.tar.gz"
+    path = "starship"
+    executable = true
+    refreshPeriod = "168h"
+{{- end }}

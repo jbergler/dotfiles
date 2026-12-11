@@ -1,0 +1,21 @@
+# Order matches the old loader: later prepends end up first in PATH.
+export PATH=~/.local/bin:$PATH
+
+export GOPATH=~/co/go/
+export PATH=~/co/go/bin:$PATH
+{{- if eq .chezmoi.os "darwin" }}
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{- end }}
+
+if type brew &>/dev/null; then
+  FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
+fi
+export HOMEBREW_AUTO_UPDATE_SECS=172800 # 2 days
+export HOMEBREW_NO_ENV_HINTS=1
+
+export PATH="./bin:$HOME/bin:/usr/local/bin:/usr/local/sbin:$HOME/.local/bin:$PATH"
+export MANPATH="/usr/local/man:/usr/local/mysql/man:/usr/local/git/man:$MANPATH"
+
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+export TALOSCONFIG="${HOME}/co/home-infra/talos/clusterconfig/talosconfig"

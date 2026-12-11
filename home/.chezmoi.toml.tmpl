@@ -1,0 +1,9 @@
+{{- $name := promptStringOnce . "name" "Full name" "Jonas Bergler" -}}
+{{- $email := promptStringOnce . "email" "Personal email" "jonas@bergler.name" -}}
+{{- $workEmail := promptStringOnce . "workEmail" "Work email" "jonas.bergler@mongodb.com" -}}
+{{- $work := promptBoolOnce . "work" "Work machine" false -}}
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}
+    workEmail = {{ $workEmail | quote }}
+    work = {{ $work }}
